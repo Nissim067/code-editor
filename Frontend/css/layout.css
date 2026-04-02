@@ -1,0 +1,21 @@
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+.editor-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-right: 1px solid var(--border-color);
+    background-color: var(--bg-base);
+}
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    width: 450px;
+    background-color: var(--bg-chat);
+    box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+    z-index: 10;
+}

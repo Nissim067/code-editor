@@ -1,0 +1,95 @@
+/* Generate Bar */
+#generate-bar {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    background: rgba(26, 27, 30, 0.4);
+}
+
+#generate-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    transition: all 0.2s ease;
+}
+
+#generate-input:focus {
+    border-color: var(--accent-blue);
+    background: rgba(255,255,255,0.08);
+}
+
+#generate-input:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Editor Area */
+#editor {
+    flex: 1;
+}
+
+/* Terminal Overlay Styles */
+#terminal-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35%;
+    background: rgba(12, 12, 12, 0.95);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 20;
+    backdrop-filter: blur(10px);
+}
+
+#terminal-overlay.terminal-hidden {
+    transform: translateY(100%);
+}
+
+.terminal-header {
+    height: 32px;
+    background: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px;
+    font-weight: 600;
+    color: #8b929e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#close-terminal {
+    background: none;
+    border: none;
+    color: #8b929e;
+    cursor: pointer;
+    font-size: 16px;
+}
+#close-terminal:hover {
+    color: #fff;
+}
+
+#terminal-output {
+    flex: 1;
+    padding: 12px 16px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13.5px;
+    color: #e4e4e4;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+.term-error {
+    color: #f87171;
+}
