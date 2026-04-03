@@ -1,0 +1,474 @@
+/* ============================================
+   AI Watch — Invisible Assistant System
+   No panels, no bars. Just floating + inline.
+   ============================================ */
+
+/* ─── Toolbar Divider ──────────────────────────────────── */
+.toolbar-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 4px;
+}
+
+/* ─── AI Watch Eye Button ──────────────────────────────── */
+.ai-watch-btn {
+    position: relative;
+    color: #555 !important;
+    transition: all 0.3s ease !important;
+    background: none !important;
+    border: 1px solid transparent !important;
+}
+
+.ai-watch-btn.active {
+    color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.08) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+.ai-watch-btn.active:hover {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+.ai-watch-btn.active svg {
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.4));
+    animation: eye-glow 3s ease-in-out infinite;
+}
+
+.ai-watch-btn.analyzing {
+    color: #f59e0b !important;
+    background: rgba(245, 158, 11, 0.1) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.ai-watch-btn.analyzing svg {
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+    animation: eye-pulse 1s ease-in-out infinite;
+}
+
+@keyframes eye-glow {
+    0%, 100% { filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.25)); }
+    50% { filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.55)); }
+}
+
+@keyframes eye-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.ai-watch-badge {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 15px;
+    height: 15px;
+    background: #ef4444;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+    animation: badge-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes badge-pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+.ai-watch-status {
+    font-size: 11px;
+    color: #f59e0b;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.ai-watch-status.visible { opacity: 1; }
+
+/* ═══════════════════════════════════════════════
+   Floating Analysis Card — bottom-right
+   ═══════════════════════════════════════════════ */
+.analysis-float {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 360px;
+    max-height: 380px;
+    background: rgba(22, 23, 28, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: float-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.analysis-float.hidden { display: none; }
+
+@keyframes float-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Float Header */
+.analysis-float-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    flex-shrink: 0;
+}
+
+.analysis-float-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+
+.analysis-float-icon { font-size: 14px; }
+
+.analysis-float-badge {
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    animation: badge-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.analysis-float-close {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.analysis-float-close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+/* Float Body */
+.analysis-float-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.analysis-content {
+    padding: 12px 14px;
+}
+
+/* ─── Section Cards ────────────────────────────────────── */
+.analysis-section {
+    margin-bottom: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: section-slide 0.25s ease-out both;
+}
+.analysis-section:nth-child(1) { animation-delay: 0.04s; }
+.analysis-section:nth-child(2) { animation-delay: 0.1s; }
+.analysis-section:nth-child(3) { animation-delay: 0.16s; }
+.analysis-section:last-child { margin-bottom: 0; }
+.analysis-section:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes section-slide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.analysis-section-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.analysis-section-header .section-icon { font-size: 12px; }
+.analysis-section-header .section-count {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+
+.section-errors { background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15); }
+.section-errors .analysis-section-header { color: #f87171; background: rgba(239, 68, 68, 0.07); }
+.section-errors .section-count { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+.section-warnings { background: rgba(245, 158, 11, 0.04); border: 1px solid rgba(245, 158, 11, 0.15); }
+.section-warnings .analysis-section-header { color: #fbbf24; background: rgba(245, 158, 11, 0.07); }
+.section-warnings .section-count { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+
+.section-suggestions { background: rgba(59, 130, 246, 0.04); border: 1px solid rgba(59, 130, 246, 0.15); }
+.section-suggestions .analysis-section-header { color: #60a5fa; background: rgba(59, 130, 246, 0.07); }
+.section-suggestions .section-count { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+
+.section-success { background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.15); }
+.section-success .analysis-section-header { color: #34d399; background: rgba(16, 185, 129, 0.07); }
+
+/* Section Body */
+.analysis-section-body { padding: 8px 12px 10px; }
+.analysis-section-body ul, .analysis-section-body ol { list-style: none; padding: 0; margin: 0; }
+
+.analysis-section-body li {
+    font-size: 12.5px; line-height: 1.6; color: #c0c4cc;
+    padding: 5px 0 5px 18px; position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    transition: background 0.15s;
+}
+.analysis-section-body li:last-child { border-bottom: none; }
+.analysis-section-body li:hover { background: rgba(255, 255, 255, 0.02); }
+
+.analysis-section-body li::before {
+    content: ''; position: absolute; left: 2px; top: 12px;
+    width: 6px; height: 6px; border-radius: 50%; background: #4a4e5a;
+    transition: transform 0.15s;
+}
+.analysis-section-body li:hover::before { transform: scale(1.3); }
+.section-errors li::before { background: #f87171; box-shadow: 0 0 4px rgba(248,113,113,0.3); }
+.section-warnings li::before { background: #fbbf24; box-shadow: 0 0 4px rgba(251,191,36,0.3); }
+.section-suggestions li::before { background: #60a5fa; box-shadow: 0 0 4px rgba(96,165,250,0.3); }
+
+.analysis-section-body p { font-size: 12.5px; line-height: 1.6; color: #c0c4cc; margin: 0 0 4px; }
+.analysis-section-body p:last-child { margin-bottom: 0; }
+
+/* Markdown */
+.analysis-content code:not(pre code) {
+    background: rgba(255,255,255,0.07); padding: 2px 5px; border-radius: 3px;
+    font-family: 'Consolas', monospace; font-size: 0.88em; color: #ffb86c;
+}
+.analysis-content pre {
+    background: rgba(17,18,22,0.8); border-radius: 6px; padding: 8px 10px; margin: 6px 0;
+    overflow-x: auto; border: 1px solid rgba(255,255,255,0.04); font-size: 11px;
+}
+.analysis-content pre code { font-family: 'Consolas', monospace; font-size: 11px; line-height: 1.5; }
+.analysis-content strong { color: #e4e5e8; }
+.analysis-content > h2, .analysis-content > h3 {
+    font-size: 11px; font-weight: 600; color: #fff; margin: 10px 0 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+}
+.analysis-content > ul { padding-left: 14px; margin: 0 0 8px; }
+.analysis-content > ul li { font-size: 12px; line-height: 1.55; color: #c0c4cc; margin-bottom: 2px; }
+.analysis-content > p { font-size: 12px; line-height: 1.55; color: #c0c4cc; margin: 0 0 6px; }
+
+.analysis-content .streaming-cursor {
+    display: inline-block; width: 2px; height: 0.9em;
+    background: var(--accent-blue); margin-left: 1px;
+    vertical-align: text-bottom; animation: blink-cursor 0.8s step-end infinite;
+}
+
+@keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Loading */
+.analysis-loading { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+.analysis-loading-header { display: flex; align-items: center; gap: 8px; }
+.analysis-spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(245,158,11,0.2);
+    border-top-color: #f59e0b; border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.analysis-loading-text { font-size: 12px; font-weight: 500; color: #fbbf24; }
+.shimmer-block {
+    display: flex; flex-direction: column; gap: 6px; padding: 10px;
+    background: rgba(255,255,255,0.015); border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+.shimmer-line {
+    height: 8px;
+    background: linear-gradient(90deg, #18191e 25%, #22232a 50%, #18191e 75%);
+    background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 3px;
+}
+.shimmer-line:nth-child(1) { width: 80%; }
+.shimmer-line:nth-child(2) { width: 58%; }
+.shimmer-line:nth-child(3) { width: 90%; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ═══════════════════════════════════════════════
+   Toast — lightweight success/dismiss feedback
+   ═══════════════════════════════════════════════ */
+.ai-toast {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 200;
+    pointer-events: none;
+    animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ai-toast.hidden { display: none; }
+
+.ai-toast.success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+}
+
+.ai-toast.dismissed {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ai-toast.fading {
+    animation: toast-out 0.3s ease forwards;
+}
+
+@keyframes toast-out {
+    to { opacity: 0; transform: translateY(6px) scale(0.95); }
+}
+
+/* ─── Ghost text in editor ─────────────────────────────── */
+.ghost-suggestion-decoration {
+    opacity: 0.35;
+    font-style: italic;
+    color: #6b7fa8 !important;
+}
+
+/* ─── Editor line highlights ───────────────────────────── */
+.analysis-line-highlight {
+    background: rgba(245, 158, 11, 0.08) !important;
+    border-left: 3px solid #f59e0b !important;
+}
+
+/* ─── Inline suggestion widget (near cursor) ──────────── */
+.inline-suggest-widget {
+    position: absolute;
+    z-index: 150;
+    background: rgba(22, 23, 28, 0.97);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    animation: float-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 280px;
+}
+
+.inline-suggest-hint {
+    font-size: 11px;
+    color: #8b92a0;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inline-suggest-hint span {
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.inline-suggest-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.inline-suggest-actions button {
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+}
+
+.inline-suggest-apply {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.inline-suggest-apply:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    transform: translateY(-1px);
+}
+
+.inline-suggest-dismiss {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.inline-suggest-dismiss:hover {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #f87171;
+}
+
+.inline-suggest-actions kbd {
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: inherit;
+    opacity: 0.6;
+}

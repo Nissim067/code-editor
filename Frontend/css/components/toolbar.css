@@ -112,3 +112,29 @@
     background: rgba(239, 68, 68, 0.1);
     color: #f87171;
 }
+
+/* Beginner Mode Toggle */
+.beginner-btn {
+    background: rgba(139, 92, 246, 0.08);
+    color: #8b8b95;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    font-size: 12px;
+}
+
+.beginner-btn:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.beginner-btn.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
+}
+
+.beginner-btn.active:hover {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: #a78bfa;
+}

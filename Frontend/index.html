@@ -39,6 +39,25 @@
                     <button id="run-code-btn" class="toolbar-btn run-btn">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run
                     </button>
+
+                    <div class="toolbar-divider"></div>
+
+                    <!-- AI Watch Toggle -->
+                    <button id="ai-watch-btn" class="toolbar-btn ai-watch-btn active" title="AI watching: ON">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span id="ai-watch-badge" class="ai-watch-badge" style="display:none;"></span>
+                    </button>
+                    <span id="ai-watch-status" class="ai-watch-status"></span>
+
+                    <div class="toolbar-divider"></div>
+
+                    <!-- Beginner Mode Toggle -->
+                    <button id="beginner-mode-btn" class="toolbar-btn beginner-btn" title="Beginner Mode: OFF">
+                        🎓 Beginner
+                    </button>
                 </div>
             </div>
             
@@ -53,6 +72,26 @@
             </div>
 
             <div id="editor"></div>
+
+            <!-- Floating Analysis Card -->
+            <div id="analysis-float" class="analysis-float hidden">
+                <div class="analysis-float-header">
+                    <div class="analysis-float-title">
+                        <span class="analysis-float-icon">⚡</span>
+                        <span>AI Analysis</span>
+                        <span id="analysis-float-badge" class="analysis-float-badge" style="display:none;">0</span>
+                    </div>
+                    <button id="close-analysis-float" class="analysis-float-close" title="Dismiss (Esc)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div id="analysis-float-body" class="analysis-float-body">
+                    <div id="analysis-content" class="analysis-content"></div>
+                </div>
+            </div>
+
+            <!-- Toast notifications (success/dismiss feedback) -->
+            <div id="ai-toast" class="ai-toast hidden"></div>
             
             <!-- Terminal Overlay -->
             <div id="terminal-overlay" class="terminal-hidden">
